@@ -91,6 +91,26 @@
   .svc .ic{width:48px;height:48px;border-radius:12px;background:rgba(95,217,63,.14);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--green)}
   .svc h3{font-size:1.2rem;font-weight:800;margin-bottom:.4rem}
   .svc p{color:var(--muted);font-size:.92rem}
+  /* bento */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;grid-auto-rows:1fr;
+    grid-template-areas:"junk junk furn furn" "junk junk light conc" "green green prop prop"}
+  @media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr);grid-template-areas:"junk junk" "furn furn" "light conc" "green green" "prop prop"}}
+  @media(max-width:520px){.bento{grid-template-columns:1fr;grid-template-areas:"junk" "furn" "light" "conc" "green" "prop"}}
+  .b{background:var(--card);border:1px solid var(--line);border-radius:var(--rad-lg);padding:1.7rem 1.6rem;transition:transform .35s,border-color .35s;display:flex;flex-direction:column;min-height:168px;position:relative;overflow:hidden}
+  .b:hover{transform:translateY(-5px);border-color:rgba(95,217,63,.5)}
+  .b .ic{width:46px;height:46px;border-radius:12px;background:rgba(95,217,63,.14);display:flex;align-items:center;justify-content:center;margin-bottom:auto;color:var(--green)}
+  .b h3{font-size:1.18rem;font-weight:800;margin:1rem 0 .35rem}
+  .b p{color:var(--muted);font-size:.9rem}
+  .b-junk{grid-area:junk}.b-furn{grid-area:furn}.b-light{grid-area:light}.b-conc{grid-area:conc}.b-green{grid-area:green}.b-prop{grid-area:prop}
+  /* feature tile with image */
+  .b-junk{justify-content:flex-end;padding:1.9rem;min-height:300px;border-color:rgba(95,217,63,.35)}
+  .b-junk::before{content:"";position:absolute;inset:0;background:url("assets/w2.jpg") center/cover;opacity:.9}
+  .b-junk::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,10,.96) 8%,rgba(10,12,10,.55) 55%,rgba(10,12,10,.3))}
+  .b-junk>*{position:relative;z-index:2}
+  .b-junk .flag{align-self:flex-start;background:var(--green);color:var(--greenink);font-family:"Archivo";font-weight:800;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.4em .9em;border-radius:999px;margin-bottom:auto}
+  .b-junk h3{font-size:1.9rem;margin:1.2rem 0 .4rem}
+  .b-junk p{color:rgba(243,246,241,.82);font-size:.98rem;max-width:34ch}
+  .b-feat{background:linear-gradient(135deg,rgba(95,217,63,.12),rgba(95,217,63,.03));border-color:rgba(95,217,63,.28)}
 
   /* estimator */
   .est{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -265,13 +285,13 @@
         <h2>If you want it gone, we'll take it.</h2>
         <p>One item or a whole property — we handle the lot, load it ourselves, and leave the space clean.</p>
       </div>
-      <div class="svc-grid">
-        <article class="svc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13h24"/><path d="M5 7h14l-1.2 13a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7zM4 5h16M9 3h6"/></svg></div><h3>Junk Removal</h3><p>General household and office junk cleared out fast — boxes, clutter, old gear, you name it.</p></article>
-        <article class="svc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M4 18h16M4 18v2m16-2v2M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></div><h3>Furniture &amp; Appliances</h3><p>Couches, mattresses, fridges, washers — heavy, awkward items hauled out and disposed of right.</p></article>
-        <article class="svc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6M3 21l3-9 9-9 6 6-9 9-9 3zM10 8l6 6"/></svg></div><h3>Light Demolition</h3><p>Sheds, decks, fences and interior tear-outs removed and cleared in one visit.</p></article>
-        <article class="svc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h18M3 16l3-8h12l3 8M6 16v3m12-3v3M9 8V5h6v3"/></svg></div><h3>Concrete Removal</h3><p>Broken driveways, patios and slabs broken up and hauled away — heavy loads are our thing.</p></article>
-        <article class="svc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5-2 8-6 8-12V5l-8-3-8 3v5c0 6 3 10 8 12z"/><path d="M12 8v8M8 12h8"/></svg></div><h3>Green &amp; Yard Waste</h3><p>Branches, clippings, soil and overgrowth cleared so your yard is a blank slate again.</p></article>
-        <article class="svc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></div><h3>Property Cleanouts</h3><p>Garages, estates, foreclosures and rental turnovers emptied top to bottom and left broom-clean.</p></article>
+      <div class="bento">
+        <article class="b b-junk reveal"><span class="flag">Our #1 service</span><h3>Junk Removal</h3><p>General household and office junk cleared out fast — boxes, clutter, old gear, you name it. One item or a full truck.</p></article>
+        <article class="b b-furn b-feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M4 18h16M4 18v2m16-2v2M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></div><h3>Furniture &amp; Appliances</h3><p>Couches, mattresses, fridges, washers — heavy, awkward items hauled out and disposed of right.</p></article>
+        <article class="b b-light reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6M3 21l3-9 9-9 6 6-9 9-9 3zM10 8l6 6"/></svg></div><h3>Light Demolition</h3><p>Sheds, decks, fences and interior tear-outs removed in one visit.</p></article>
+        <article class="b b-conc reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h18M3 16l3-8h12l3 8M6 16v3m12-3v3M9 8V5h6v3"/></svg></div><h3>Concrete Removal</h3><p>Driveways, patios and slabs broken up and hauled away.</p></article>
+        <article class="b b-green reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5-2 8-6 8-12V5l-8-3-8 3v5c0 6 3 10 8 12z"/><path d="M12 8v8M8 12h8"/></svg></div><h3>Green &amp; Yard Waste</h3><p>Branches, clippings, soil and overgrowth cleared so your yard is a blank slate again.</p></article>
+        <article class="b b-prop b-feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></div><h3>Property Cleanouts</h3><p>Garages, estates, foreclosures and rental turnovers emptied top to bottom and left broom-clean.</p></article>
       </div>
     </div>
   </section>
