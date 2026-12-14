@@ -98,8 +98,10 @@
   @media(max-width:520px){.bento{grid-template-columns:1fr;grid-template-areas:"junk" "furn" "light" "conc" "green" "prop"}}
   .b{background:var(--card);border:1px solid var(--line);border-radius:var(--rad-lg);padding:1.7rem 1.6rem;transition:transform .35s,border-color .35s;display:flex;flex-direction:column;min-height:168px;position:relative;overflow:hidden}
   .b:hover{transform:translateY(-5px);border-color:rgba(95,217,63,.5)}
-  .b .ic{width:46px;height:46px;border-radius:12px;background:rgba(95,217,63,.14);display:flex;align-items:center;justify-content:center;margin-bottom:auto;color:var(--green)}
-  .b h3{font-size:1.18rem;font-weight:800;margin:1rem 0 .35rem}
+  .b .ic{display:flex;color:var(--green);margin-bottom:auto}
+  .b .ic svg{width:30px;height:30px}
+  .b h3{font-size:1.18rem;font-weight:800;margin:1.1rem 0 .35rem;display:flex;align-items:center;gap:.5rem}
+  .b h3::before{content:"";width:22px;height:2px;background:var(--green);border-radius:2px;flex:none}
   .b p{color:var(--muted);font-size:.9rem}
   .b-junk{grid-area:junk}.b-furn{grid-area:furn}.b-light{grid-area:light}.b-conc{grid-area:conc}.b-green{grid-area:green}.b-prop{grid-area:prop}
   /* feature tile with image */
@@ -109,6 +111,7 @@
   .b-junk>*{position:relative;z-index:2}
   .b-junk .flag{align-self:flex-start;background:var(--green);color:var(--greenink);font-family:"Archivo";font-weight:800;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.4em .9em;border-radius:999px;margin-bottom:auto}
   .b-junk h3{font-size:1.9rem;margin:1.2rem 0 .4rem}
+  .b-junk h3::before{display:none}
   .b-junk p{color:rgba(243,246,241,.82);font-size:.98rem;max-width:34ch}
   .b-feat{background:linear-gradient(135deg,rgba(95,217,63,.12),rgba(95,217,63,.03));border-color:rgba(95,217,63,.28)}
 
